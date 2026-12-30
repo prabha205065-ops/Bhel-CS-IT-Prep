@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BHEL CS/IT study plan</title>
+<meta name="claude:search" content="A tickable study checklist for a working candidate, 31 December to 26 January, for the BHEL Engineer Trainee CS/IT computer-based exam. Covers technical topics, reasoning, English, general knowledge and mock tests, with a progress bar.">
+<style>
+:root{color-scheme:light;--bg:#eef2f5;--card:#fff;--ink:#14263a;--mute:#52667a;--line:#c9d4de;--hot:#0b6e69;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b27;--card:#172737;--ink:#e6eef5;--mute:#9db0c2;--line:#2d4257;--hot:#55c9bd}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b27;--card:#172737;--ink:#e6eef5;--mute:#9db0c2;--line:#2d4257;--hot:#55c9bd}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:1.25rem}
+h1{margin:0;font-size:1.7rem}p{color:var(--mute);margin:.4rem 0}
+progress{width:100%;height:.8rem;accent-color:var(--hot)}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:.5rem 0;padding:.6rem .8rem}
+summary{cursor:pointer;font-weight:600}
+label{display:flex;gap:.6rem;padding:.35rem 0}
+input{width:1.1rem;height:1.1rem;flex:none;accent-color:var(--hot)}
+h2{font-size:1.1rem;margin:1.4rem 0 .4rem;color:var(--hot)}
+</style></head><body><main>
+<h1>BHEL CS/IT: 27 days</h1>
+<p>31 Dec to 26 Jan, 3 hours a day. Morning hour: English and GK. 7 to 9 pm: technical, then maths and reasoning.</p>
+<p>Exam: 240 questions in 150 minutes (technical 120, reasoning 50, English 50, GK 20), −0.25 per wrong answer.</p>
+<progress id="bar" value="0"></progress><p id="count"></p>
+<div id="plan"></div>
+<p>Full mocks take 2.5 hours, so do them on a day off or split them over the morning and evening. Before the exam, check your admit card and centre.</p>
+</main><script>
+const M=["percentages","prime numbers and integers","ratios and averages","data interpretation","Venn diagrams","analogies and similar pairs","passage true/false and logical reasoning"],
+E=["synonyms and antonyms","reading comprehension","sentence rearrangement","sentence completion and prepositions","misspellings and wrong usage"];
+const T=["Arrays, lists, stacks, queues","Hash tables","Trees","Heaps, balanced trees, tries","Graphs: BFS and DFS","Shortest paths and spanning trees","Sorting and searching","Complexity, divide and conquer","Greedy and dynamic programming","OS: processes and threads","OS: synchronisation and deadlocks","OS: memory, paging, file systems","DBMS: ER and relational model","DBMS: SQL and normalisation","DBMS: transactions and indexing","Networks: data link and MAC","Networks: IP and routing","Networks: TCP and congestion","Programming: pointers, recursion, OOP","Architecture: addressing, cache, pipelining","Cryptography and network security","Software engineering and AI basics","Light revision, admit card, early sleep"],
+S=["P and NP; weak data structure topics","OS and DBMS revision","Graphics and optimisation basics","Error log and formulas"];
+let done={};try{done=JSON.parse(localStorage.getItem("plan2"))||{}}catch(e){}
+const plan=document.getElementById("plan");let w=0,s=0;
+for(let i=0;i<27;i++){
+const d=new Date(2026,11,31+i),sun=d.getDay()==0,date=d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}),m=M[i%7],e=E[i%5];
+let title,items;
+if(i==26){title=T[22];items=["Skim your error log","Check admit card, ID and route to the centre","Stop early and sleep"]}
+else if(sun){title="Full mock "+(s+1);items=["Morning: full mock, 150 minutes","Review every wrong and skipped answer (2 hours)","Technical: "+S[s]+" (2 hours)","Maths and reasoning: weakest types from the mock (45 minutes)","English: weakest types (30 minutes)","GK: the week’s current affairs (30 minutes)"];s++}
+else{title=T[w++];items=["Morning, 40 min: English, "+e,"Morning, 20 min: GK, current affairs plus one of history, geography, polity or sport","7:00 to 8:30 pm: "+title,"8:30 to 9:00 pm: maths and reasoning, "+m]}
+plan.insertAdjacentHTML("beforeend",`<details><summary>${date}: ${title}</summary>${items.map((x,j)=>`<label><input type="checkbox" id="d${i}-${j}">${x}</label>`).join("")}</details>`)}
+const boxes=[...document.querySelectorAll("input")],bar=document.getElementById("bar");bar.max=boxes.length;
+function show(){const n=boxes.filter(b=>b.checked).length;bar.value=n;document.getElementById("count").textContent=`${n} of ${boxes.length} tasks done`}
+boxes.forEach(b=>{b.checked=!!done[b.id];b.onchange=()=>{done[b.id]=b.checked;try{localStorage.setItem("plan2",JSON.stringify(done))}catch(e){}show()}});
+show();
+const next=boxes.find(b=>!b.checked);if(next)next.closest("details").open=true;
+</script></body></html>
